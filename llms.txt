@@ -1,0 +1,26 @@
+# Mue UI
+
+> The Mue design system: design tokens and React components shared by the Mue extension, website and photo library.
+
+Read a component's page before using it. Use tokens, never hex values, and never white text on orange.
+
+- [Introduction](docs/introduction.md): One set of parts for every Mue product.
+- [Getting started](docs/getting-started.md): Add the package to a React and Tailwind 4 project.
+- [Colour](docs/foundations/colour.md): Named by job, so one name works in light and dark.
+- [Type](docs/foundations/type.md): Lexend Deca, in a small set of sizes.
+- [Size and shape](docs/foundations/size-and-shape.md): Three control heights and two corner sizes.
+- [Motion](docs/foundations/motion.md): Short, and only to show what changed.
+- [Button](docs/components/button.md): Starts an action. Also comes as an icon button, and can style a link.
+- [Field](docs/components/field.md): A label, a hint and an error for any input or select.
+- [Input](docs/components/input.md): One line of text, or several with Textarea.
+- [Select](docs/components/select.md): Picks one option from a list that opens.
+- [Segmented](docs/components/segmented.md): Picks one of a few options that are always in view.
+- [Tabs](docs/components/tabs.md): Moves between views of the same thing.
+- [Chip](docs/components/chip.md): Turns a filter on or off.
+- [Panel](docs/components/panel.md): A card that groups related things.
+- [Dialog](docs/components/dialog.md): Asks for a decision before anything else can happen.
+- [Menu](docs/components/menu.md): A list of actions that opens from a button.
+- [Tooltip](docs/components/tooltip.md): Names an icon button when you point at it or focus it.
+- [Skeleton](docs/components/skeleton.md): Holds the space while something loads.
+- [Settings](docs/patterns/settings.md): How a page of settings is put together.
+- [Writing](docs/patterns/writing.md): How Mue sounds.
