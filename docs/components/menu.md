@@ -19,6 +19,8 @@ import { Menu } from '@mue/ui/menu';
 />;
 ```
 
+Items can be links, and `'separator'` draws a line between groups. To keep the menu open after a choice, call `event.preventDefault()` in `onSelect`.
+
 ## Usage
 
 **Do**
@@ -36,8 +38,8 @@ Opens with Enter, Space or the down arrow, and typing jumps to an item.
 
 ## Props
 
-| Prop      | Value                                                   | Default  |
-| --------- | ------------------------------------------------------- | -------- |
-| `trigger` | A button                                                | required |
-| `items`   | `{ label, onSelect, icon?, destructive?, disabled? }[]` | required |
-| `align`   | `start`, `center`, `end`                                | `end`    |
+| Prop      | Value                                                                                      | Default  |
+| --------- | ------------------------------------------------------------------------------------------ | -------- |
+| `trigger` | A button                                                                                   | required |
+| `items`   | `{ label, onSelect or href, icon?, target?, destructive?, disabled? }[]`, or `'separator'` | required |
+| `align`   | `start`, `center`, `end`                                                                   | `end`    |

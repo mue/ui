@@ -2,6 +2,16 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.0
+
+- `Menu` takes links and separators, and can stay open after a choice.
+- `chipStyles` styles a link as a chip.
+- `IconButton` uses the variant and size it is given. Ghost and primary ones used to get the secondary outline.
+- `Dialog` puts focus back where it was when it closes.
+- Focus shows clearly on primary and destructive buttons.
+- Fields use 16px text on touch screens, so iOS doesn't zoom in.
+- `Skeleton` shows on muted surfaces.
+
 ## 0.1.1
 
 Small icon buttons have a 16px icon, like the regular size.

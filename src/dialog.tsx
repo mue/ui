@@ -3,7 +3,7 @@
 import { cn } from 'cn';
 import { XIcon } from 'lucide-react';
 import { Dialog as Primitive } from 'radix-ui';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 
 import { IconButton } from './button';
 
@@ -31,6 +31,8 @@ export function Dialog({
   className,
   children,
 }: DialogProps) {
+  const opener = useRef<Element | null>(null);
+
   return (
     <Primitive.Root open={open} onOpenChange={(next) => !next && onClose()}>
       <Primitive.Portal>
@@ -41,6 +43,16 @@ export function Dialog({
           )}
         >
           <Primitive.Content
+            onOpenAutoFocus={() => {
+              opener.current = document.activeElement;
+            }}
+            onCloseAutoFocus={(event) => {
+              event.preventDefault();
+
+              if (opener.current instanceof HTMLElement) {
+                opener.current.focus();
+              }
+            }}
             {...(description ? {} : { 'aria-describedby': undefined })}
             className={cn(
               'box-border flex w-full max-w-[400px] flex-col gap-4 rounded-(--radius-panel) bg-background p-5 text-(length:--text-body) text-foreground shadow-(--shadow-dialog) ring-1 ring-border outline-hidden data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',

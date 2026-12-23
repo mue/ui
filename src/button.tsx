@@ -6,11 +6,13 @@ const base =
   'box-border inline-flex shrink-0 cursor-pointer items-center justify-center border-0 whitespace-nowrap no-underline transition-[background-color,color,box-shadow,filter,scale] duration-150 outline-hidden [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring active:scale-98 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
 
 const variants = {
-  primary: 'bg-primary font-semibold text-primary-foreground hover:brightness-90',
+  primary:
+    'bg-primary font-semibold ring-offset-background focus-visible:ring-offset-2 text-primary-foreground hover:brightness-90',
   secondary: 'bg-card font-medium text-foreground ring-1 ring-border hover:bg-secondary',
   ghost:
     'bg-transparent font-medium text-muted-foreground hover:bg-secondary hover:text-foreground',
-  destructive: 'bg-destructive font-semibold text-destructive-foreground hover:brightness-90',
+  destructive:
+    'bg-destructive font-semibold ring-offset-background focus-visible:ring-offset-2 text-destructive-foreground hover:brightness-90',
 };
 
 const sizes = {
@@ -56,7 +58,7 @@ type IconButtonProps = Omit<ButtonProps, 'aria-label'> & { label: string };
 
 export function IconButton({
   variant,
-  size,
+  size = 'md',
   asChild,
   label,
   className,
@@ -65,8 +67,10 @@ export function IconButton({
   return (
     <Button
       asChild={asChild}
+      variant={variant}
+      size={size}
       aria-label={label}
-      className={cn(iconButtonStyles({ variant, size }), className)}
+      className={cn(squares[size], className)}
       {...props}
     />
   );

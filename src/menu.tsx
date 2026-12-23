@@ -6,13 +6,17 @@ import type { ReactNode } from 'react';
 
 import { menuItem, menuList, menuSurface } from './menu-styles';
 
-export type MenuItem = {
+type MenuEntry = {
   label: string;
   icon?: ReactNode;
-  onSelect: () => void;
   destructive?: boolean;
   disabled?: boolean;
 };
+
+export type MenuItem =
+  | (MenuEntry & { onSelect: (event: Event) => void; href?: never })
+  | (MenuEntry & { href: string; target?: string; onSelect?: (event: Event) => void })
+  | 'separator';
 
 type MenuProps = {
   trigger: ReactNode;
@@ -31,21 +35,51 @@ export function Menu({ trigger, items, align = 'end' }: MenuProps) {
           sideOffset={4}
           className={cn(menuSurface, menuList, 'min-w-40')}
         >
-          {items.map(({ label, icon, onSelect, destructive, disabled }) => (
-            <DropdownMenu.Item
-              key={label}
-              onSelect={onSelect}
-              disabled={disabled}
-              className={cn(
-                menuItem,
-                '[&_svg]:size-4 [&_svg]:shrink-0',
-                destructive ? 'text-destructive' : '[&_svg]:text-muted-foreground',
-              )}
-            >
-              {icon}
-              {label}
-            </DropdownMenu.Item>
-          ))}
+          {items.map((item, index) => {
+            if (item === 'separator') {
+              return (
+                <DropdownMenu.Separator
+                  key={`separator-${index}`}
+                  className="mx-1.5 my-1 h-px bg-border"
+                />
+              );
+            }
+
+            const content = (
+              <>
+                {item.icon}
+                {item.label}
+              </>
+            );
+
+            return (
+              <DropdownMenu.Item
+                key={item.label}
+                asChild={item.href !== undefined}
+                onSelect={item.onSelect}
+                disabled={item.disabled}
+                className={cn(
+                  menuItem,
+                  'no-underline [&_svg]:size-4 [&_svg]:shrink-0',
+                  item.destructive
+                    ? 'text-destructive'
+                    : 'text-popover-foreground [&_svg]:text-muted-foreground',
+                )}
+              >
+                {item.href === undefined ? (
+                  content
+                ) : (
+                  <a
+                    href={item.href}
+                    target={item.target}
+                    rel={item.target === '_blank' ? 'noopener noreferrer' : undefined}
+                  >
+                    {content}
+                  </a>
+                )}
+              </DropdownMenu.Item>
+            );
+          })}
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

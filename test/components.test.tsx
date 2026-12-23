@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -38,6 +38,20 @@ describe('buttons', () => {
   it('names an icon button from its label', () => {
     render(<IconButton label="Remove">x</IconButton>);
     expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy();
+  });
+
+  it('draws an icon button in its own variant', () => {
+    render(
+      <IconButton label="Close" variant="ghost" size="sm">
+        x
+      </IconButton>,
+    );
+
+    const classes = screen.getByRole('button').className.split(' ');
+
+    expect(classes).toContain('bg-transparent');
+    expect(classes).not.toContain('ring-1');
+    expect(classes).toContain('w-(--size-control-sm)');
   });
 
   it('keeps the size and the colour of its text, and lets a class replace the height', () => {
@@ -127,6 +141,26 @@ describe('overlays', () => {
     expect(close).toHaveBeenCalled();
   });
 
+  it('puts focus back where it was when a dialog closes', async () => {
+    const Example = () => {
+      const [open, setOpen] = useState(false);
+
+      return (
+        <>
+          <Button onClick={() => setOpen(true)}>Open</Button>
+          <Dialog open={open} onClose={() => setOpen(false)} title="Reset" closeLabel="Close" />
+        </>
+      );
+    };
+
+    render(<Example />);
+    await userEvent.click(screen.getByRole('button', { name: 'Open' }));
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() =>
+      expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Open' })),
+    );
+  });
+
   it('runs a menu item', async () => {
     const select = vi.fn();
 
@@ -134,6 +168,25 @@ describe('overlays', () => {
     await userEvent.click(screen.getByRole('button', { name: 'More' }));
     await userEvent.click(screen.getByRole('menuitem', { name: 'Edit' }));
     expect(select).toHaveBeenCalled();
+  });
+
+  it('mixes links and actions in a menu', async () => {
+    render(
+      <Menu
+        trigger={<Button>Share</Button>}
+        items={[
+          { label: 'Email', href: 'mailto:' },
+          'separator',
+          { label: 'Copy link', onSelect: (event) => event.preventDefault() },
+        ]}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Share' }));
+    expect(screen.getByRole('menuitem', { name: 'Email' }).getAttribute('href')).toBe('mailto:');
+    expect(screen.getByRole('separator')).toBeTruthy();
+    await userEvent.click(screen.getByRole('menuitem', { name: 'Copy link' }));
+    expect(screen.getByRole('menuitem', { name: 'Copy link' })).toBeTruthy();
   });
 
   it('describes its trigger while a tooltip is open', async () => {

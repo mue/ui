@@ -11,6 +11,8 @@ import { Chip } from '@mue/ui/chip';
 </Chip>;
 ```
 
+For a chip that is a link, put `chipStyles(selected)` on the link.
+
 ## Usage
 
 **Do**
