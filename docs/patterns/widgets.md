@@ -23,6 +23,7 @@ Notes, todo lists and other widgets with controls sit on a glass card, so they s
 - Hovering the top edge of a widget shows a small white pill with a move icon, half on the card and half off it. Above plain text it sits just clear of the words.
 - The pill fades and grows in over 250ms and fades out over 200ms. Nothing should pop onto the photo.
 - The pill waits a moment before it shows, so it doesn't flash as the pointer passes, and leaves soon after the pointer does. Dragging it snaps and makes room exactly as it does in the layout editor.
+- Double-clicking a widget edits it, except on its text fields, links and buttons, where a double click already means something.
 - Dragging is never the only way. **Edit** in the right-click menu moves widgets with buttons and arrow keys, for keyboards and touch screens.
 
 ## Contents that change
