@@ -27,6 +27,7 @@ Items can be links, and `'separator'` draws a line between groups. To keep the m
 
 - Use it for actions people need less often.
 - Put a destructive action last.
+- Order a right-click menu the same everywhere: Edit, Duplicate, Undo, then a line and Delete. Offer the same actions somewhere visible too.
 
 **Don't**
 

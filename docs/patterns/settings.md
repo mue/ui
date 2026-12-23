@@ -10,3 +10,11 @@ description: How a page of settings is put together.
 - Show Reset next to a setting only once it has been changed.
 - Prefer a longer page over another level to click through.
 - Leave room below the last group, so people can tell they have reached the end. See [navigation](navigation.md).
+
+## Sliders
+
+- Use one where the exact number matters less than seeing the effect, such as blur. Put the number beside it, so people can also type it.
+- At rest, show only a 4px line filled with `foreground`, so a page of sliders stays calm.
+- When it is hovered, dragged or focused, fill the line with `brand` and show a 14px handle. On touch screens, show both all the time.
+- While the pointer is over it, tint the part between the handle and the pointer, to show where a click would land.
+- Make the area that can be clicked at least 20px tall, even though the line is thin.
