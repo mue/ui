@@ -21,5 +21,13 @@ Notes, todo lists and other widgets with controls sit on a glass card, so they s
 - A new widget must not cover another or push the clock out of place. Line it up with others of its kind and use the nearest free space.
 - When something moves to a new place in an update, take its contents along. Never leave people with an empty copy.
 - Hovering the top edge of a widget shows a small white pill with a move icon, half on the card and half off it. Above plain text it sits just clear of the words.
+- The pill fades and grows in over 250ms and fades out over 200ms. Nothing should pop onto the photo.
 - The pill waits a moment before it shows, so it doesn't flash as the pointer passes, and leaves soon after the pointer does. Dragging it snaps and makes room exactly as it does in the layout editor.
 - Dragging is never the only way. **Edit** in the right-click menu moves widgets with buttons and arrow keys, for keyboards and touch screens.
+
+## Contents that change
+
+- Don't leave things ticking. Show seconds only when people ask for them.
+- Works straight away: a countdown starts with New Year, a world clock with three cities, and news with one source.
+- Show the last headlines while offline. When there is nothing to show, say why, and offer a way forward.
+- Say when something people pick is sent anywhere, next to the setting.
