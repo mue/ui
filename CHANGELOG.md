@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.3.1
+
+Where the move handle appears on plain text and on cards.
+
 ## 0.3.0
 
 - New: `PackCard`, with `PackTile` and `PackIcon`, for marketplace packs. The extension and the website each had their own copy.

@@ -20,7 +20,8 @@ Notes, todo lists and other widgets with controls sit on a glass card, so they s
 
 - A new widget must not cover another or push the clock out of place. Line it up with others of its kind and use the nearest free space.
 - When something moves to a new place in an update, take its contents along. Never leave people with an empty copy.
-- Hovering the top edge of a widget shows a small white pill with a move icon, half on the card and half off it. Above plain text it sits just clear of the words.
+- Hovering a widget shows a small white pill with a move icon. On plain text (clock, date, greeting, message, quote, text countdown) hovering anywhere shows it, just above the visible letters rather than the top of their box.
+- On cards only the top edge shows the pill, half on the card and half off it, so it stays out of the way while people type.
 - The pill fades and grows in over 250ms and fades out over 200ms. Nothing should pop onto the photo.
 - The pill waits a moment before it shows, so it doesn't flash as the pointer passes, and leaves soon after the pointer does. Dragging it snaps and makes room exactly as it does in the layout editor.
 - Double-clicking a widget edits it, except on its text fields, links and buttons, where a double click already means something.
