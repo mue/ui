@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
@@ -10,6 +10,7 @@ import { Dialog } from '../src/dialog';
 import { Field } from '../src/field';
 import { Input } from '../src/input';
 import { Menu } from '../src/menu';
+import { PackCard, PackIcon, packTitleStyles } from '../src/pack-card';
 import { Segmented } from '../src/segmented';
 import { Select } from '../src/select';
 import { TabPanel, Tabs } from '../src/tabs';
@@ -211,4 +212,50 @@ it('renders on the server', () => {
   );
 
   expect(html).toContain('Small');
+});
+
+describe('pack cards', () => {
+  it('shows what it is given and keeps the title a link', () => {
+    render(
+      <PackCard
+        name="Istanbul"
+        title={
+          <a href="/istanbul" className={packTitleStyles}>
+            Istanbul
+          </a>
+        }
+        byline="by Alex"
+        caption="10 photos"
+        footer={<button type="button">Remove</button>}
+      />,
+    );
+
+    const card = screen.getByRole('article');
+
+    expect(screen.getByRole('link', { name: 'Istanbul' }).getAttribute('href')).toBe('/istanbul');
+    expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy();
+    expect(card.textContent).toContain('by Alex');
+  });
+
+  it('falls back to initials when an icon cannot be loaded, and tries a new one', () => {
+    const { container, rerender } = render(<PackIcon name="Seven wonders" src="/a.png" />);
+
+    fireEvent.error(container.querySelector('img')!);
+    expect(container.textContent).toBe('SW');
+
+    rerender(<PackIcon name="Seven wonders" src="/b.png" />);
+    expect(container.querySelector('img')?.getAttribute('src')).toBe('/b.png');
+  });
+
+  it('draws icons with the image component it is given', () => {
+    const { container } = render(
+      <PackIcon
+        name="Istanbul"
+        src="/a.png"
+        image={({ src, className }) => <span data-src={src} className={className} />}
+      />,
+    );
+
+    expect(container.querySelector('[data-src="/a.png"]')).toBeTruthy();
+  });
 });

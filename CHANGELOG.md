@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.3.0
+
+- New: `PackCard`, with `PackTile` and `PackIcon`, for marketplace packs. The extension and the website each had their own copy.
+- New: `cardStyles`, for any card that opens something.
+
 ## 0.2.13
 
 Double-clicking widgets to edit them.
