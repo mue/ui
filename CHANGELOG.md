@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.2
+
+New pattern for feedback: what an action may change, and how long messages stay.
+
 ## 0.2.1
 
 New patterns for navigation, and for numbers and charts.
