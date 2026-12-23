@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.10
+
+The handle for moving widgets.
+
 ## 0.2.9
 
 How lists move, and renaming cards.
