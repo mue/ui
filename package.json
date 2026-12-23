@@ -1,6 +1,6 @@
 {
   "name": "@mue/ui",
-  "version": "0.2.11",
+  "version": "0.2.12",
   "description": "The Mue design system: tokens and React components shared by every Mue product",
   "license": "BSD-3-Clause",
   "repository": "github:mue/ui",

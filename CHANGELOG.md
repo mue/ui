@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.12
+
+What search menus show before anything is typed.
+
 ## 0.2.11
 
 Widgets whose contents change, and how the move handle appears.

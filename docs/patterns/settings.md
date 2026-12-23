@@ -18,3 +18,10 @@ description: How a page of settings is put together.
 - When it is hovered, dragged or focused, fill the line with `brand` and show a 14px handle. On touch screens, show both all the time.
 - While the pointer is over it, tint the part between the handle and the pointer, to show where a click would land.
 - Make the area that can be clicked at least 20px tall, even though the line is thin.
+
+## Search menus
+
+- Never open onto an empty box. Offer something to pick before anything is typed: the current choice, and a shortcut such as **Use my location**.
+- Say what to type in the search box, such as "Type a town or city", not only "Search".
+- When nothing matches, repeat what was typed: No places called "zzq".
+- Line the menu up with its field.
