@@ -43,8 +43,10 @@ export function Dialog({
           )}
         >
           <Primitive.Content
-            onOpenAutoFocus={() => {
+            onOpenAutoFocus={(event) => {
               opener.current = document.activeElement;
+              event.preventDefault();
+              (event.currentTarget as HTMLElement).focus();
             }}
             onCloseAutoFocus={(event) => {
               event.preventDefault();

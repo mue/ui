@@ -6,7 +6,7 @@ description: Showing statistics so they can be read at a glance.
 ## Numbers
 
 - Put the number first at 20px and 600, with what it counts below it in `muted-foreground`.
-- Group related numbers in one [panel](../components/panel.md), divided by one pixel lines, instead of giving each its own card.
+- Group related numbers in one [panel](../components/panel.md) and separate them with space, instead of drawing lines between them or giving each its own card.
 - Format numbers and dates for the person's language.
 - Write both forms of a count: "1 day" and "2 days".
 

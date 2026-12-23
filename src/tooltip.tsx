@@ -1,9 +1,38 @@
 'use client';
 
-import { Tooltip as Primitive } from 'radix-ui';
-import type { ReactNode } from 'react';
+import { Slot, Tooltip as Primitive } from 'radix-ui';
+import {
+  createContext,
+  useContext,
+  type ComponentProps,
+  type FocusEvent,
+  type ReactNode,
+} from 'react';
 
-export const TooltipProvider = Primitive.Provider;
+const ProvidedContext = createContext(false);
+const NestedContext = createContext(false);
+
+export function TooltipProvider({ children, ...props }: ComponentProps<typeof Primitive.Provider>) {
+  return (
+    <Primitive.Provider {...props}>
+      <ProvidedContext value={true}>{children}</ProvidedContext>
+    </Primitive.Provider>
+  );
+}
+
+const ignoreClickFocus = (event: FocusEvent<HTMLElement>) => {
+  if (!event.currentTarget.matches(':focus-visible')) {
+    event.preventDefault();
+  }
+};
+
+function NestedTrigger({ children, ...props }: { children: ReactNode }) {
+  return (
+    <NestedContext value={true}>
+      <Slot.Root {...props}>{children}</Slot.Root>
+    </NestedContext>
+  );
+}
 
 type TooltipProps = {
   label: ReactNode;
@@ -12,9 +41,18 @@ type TooltipProps = {
 };
 
 export function Tooltip({ label, side = 'bottom', children }: TooltipProps) {
-  return (
+  const provided = useContext(ProvidedContext);
+  const nested = useContext(NestedContext);
+
+  if (nested) {
+    return children;
+  }
+
+  const tooltip = (
     <Primitive.Root>
-      <Primitive.Trigger asChild>{children}</Primitive.Trigger>
+      <Primitive.Trigger asChild onFocus={ignoreClickFocus}>
+        <NestedTrigger>{children}</NestedTrigger>
+      </Primitive.Trigger>
 
       <Primitive.Portal>
         <Primitive.Content
@@ -28,4 +66,6 @@ export function Tooltip({ label, side = 'bottom', children }: TooltipProps) {
       </Primitive.Portal>
     </Primitive.Root>
   );
+
+  return provided ? tooltip : <Primitive.Provider>{tooltip}</Primitive.Provider>;
 }

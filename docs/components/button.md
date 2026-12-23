@@ -27,7 +27,9 @@ import { Button, IconButton } from '@mue/ui/button';
 
 ## Accessibility
 
-`IconButton` needs a `label`, which screen readers announce. Show the same words in a [tooltip](tooltip.md).
+`IconButton` needs a `label`. Screen readers announce it, and it shows as a [tooltip](tooltip.md), so don't wrap one in a tooltip of your own unless the words differ.
+
+An `IconButton` that is `disabled` can still be focused and pointed at, so people can find out what it is, but it does nothing. The pointer turns to `not-allowed` over every disabled button. A disabled link also needs its `href` left out.
 
 ## Props
 
@@ -37,3 +39,5 @@ import { Button, IconButton } from '@mue/ui/button';
 | `size`    | `sm`, `md`, `lg`                               | `md`        |
 | `asChild` | `boolean`, styles the child element instead    | `false`     |
 | `label`   | `string`, `IconButton` only                    | required    |
+| `tooltip` | `boolean`, `IconButton` only                   | `true`      |
+| `side`    | Where its tooltip shows, `IconButton` only     | `bottom`    |

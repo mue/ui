@@ -7,17 +7,32 @@ description: How a page of settings is put together.
 - Apply every change straight away. Don't add a Save button.
 - Use a switch for on or off, a [segmented control](../components/segmented.md) for two to five options and a [select](../components/select.md) for more.
 - Name the setting by what it does when it's on. Add a description only if the name isn't enough.
-- Show Reset next to a setting only once it has been changed.
+- Once a setting has been changed, fade in a quiet icon button to reset it, just before the control and named "Reset Widget zoom". Keep its place free from the start, so neither the name nor the control moves.
+- When a row has several controls, put a small label above each one. Two menus that both say "Normal" explain nothing.
+- Draw a line only between the rows of a list, or where scrolling content passes under something fixed. Spacing separates everything else.
 - Prefer a longer page over another level to click through.
 - Leave room below the last group, so people can tell they have reached the end. See [navigation](navigation.md).
 
 ## Sliders
 
 - Use one where the exact number matters less than seeing the effect, such as blur. Put the number beside it, so people can also type it.
+- Change the page on every step of the drag, with no fade behind it. Fades are for changes made with one click.
 - At rest, show only a 4px line filled with `foreground`, so a page of sliders stays calm.
 - When it is hovered, dragged or focused, fill the line with `brand` and show a 14px handle. On touch screens, show both all the time.
 - While the pointer is over it, tint the part between the handle and the pointer, to show where a click would land.
 - Make the area that can be clicked at least 20px tall, even though the line is thin.
+
+## Colours
+
+- Use the same parts for one colour and for a gradient: an area for shade, a bar for hue, a box for the code, the eyedropper where the browser has one, and a few suggested and recent colours.
+- Show a gradient as one bar with a handle for each colour. Clicking the bar adds one. Dragging one away, Delete or a button removes it.
+- Set an angle by turning a dial that snaps every 15°, with the number beside it.
+- Show every change on the photo straight away.
+
+## Resetting everything
+
+- Ask with what it does: "Reset Mue?".
+- List what will be removed and what will stay, and offer a backup in the same place.
 
 ## Search menus
 

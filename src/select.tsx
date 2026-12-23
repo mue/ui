@@ -6,12 +6,13 @@ import { Select as Primitive } from 'radix-ui';
 
 import { useField } from './field';
 import { inputStyles } from './input';
-import { menuItem, menuList, menuSurface } from './menu-styles';
+import { menuCheck, menuItem, menuList, menuNote, menuSurface } from './menu-styles';
 
 export type SelectOption<T extends string = string> = {
   value: T;
   label: string;
   disabled?: boolean;
+  note?: string;
 };
 
 type SelectProps<T extends string> = {
@@ -80,13 +81,18 @@ export function Select<T extends string>({
                 value={String(position)}
                 textValue={option.label}
                 disabled={option.disabled}
-                className={cn(menuItem, 'justify-between')}
+                className={menuItem}
               >
-                <Primitive.ItemText>{option.label}</Primitive.ItemText>
+                <span className="min-w-0 flex-1 truncate">
+                  <Primitive.ItemText>{option.label}</Primitive.ItemText>
+                </span>
 
-                <Primitive.ItemIndicator className="flex">
-                  <CheckIcon aria-hidden className="size-4 shrink-0 text-brand-ink" />
-                </Primitive.ItemIndicator>
+                {option.note && <span className={menuNote}>{option.note}</span>}
+
+                <CheckIcon
+                  aria-hidden
+                  className={cn(menuCheck, option.value !== value && 'invisible')}
+                />
               </Primitive.Item>
             ))}
           </Primitive.Viewport>

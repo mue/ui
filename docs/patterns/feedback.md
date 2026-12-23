@@ -14,8 +14,18 @@ description: Telling people what happened without getting in the way.
 
 - Use a short message that goes away by itself to confirm something. Use a [dialog](../components/dialog.md) only when people must decide before carrying on.
 - Keep a message with a button up for at least 8 seconds, so there is time to read it and reach the button. Others can go after 2 to 3 seconds.
+- Put it at the bottom in the middle, on `popover` with a 12px corner, below any open window. On a phone, keep it above the bottom bar.
+- Draw its action as a small button beside the words, not as coloured text.
+- Stack up to three, spread them out on hover, and pause their timers while people read.
 - Offer **Undo** instead of asking "Are you sure?", wherever it can be undone.
 - Never put something people need to keep, such as an error to report, only in a message that disappears.
+
+## When everything stops
+
+- Say what is safe first: "Your settings and notes are still saved."
+- Put the most likely fix in the only `primary` button: **Reload**.
+- Then offer to send a report, to copy the details and to get help. Keep the details folded away.
+- Leave starting again for last, with a backup.
 
 ## When something can't be shown
 

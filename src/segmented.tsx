@@ -3,10 +3,13 @@
 import { cn } from 'cn';
 import { useId, type ReactNode } from 'react';
 
+import { Tooltip } from './tooltip';
+
 export type SegmentedOption<T extends string = string> = {
   value: T;
   label: ReactNode;
   icon?: ReactNode;
+  tooltip?: string;
 };
 
 type SegmentedProps<T extends string> = {
@@ -38,7 +41,7 @@ export function Segmented<T extends string>({
       {options.map((option) => {
         const selected = option.value === value;
 
-        return (
+        const segment = (
           <label
             key={option.value}
             className={cn(
@@ -59,6 +62,14 @@ export function Segmented<T extends string>({
             {option.icon}
             {option.label}
           </label>
+        );
+
+        return option.tooltip ? (
+          <Tooltip key={option.value} label={option.tooltip}>
+            {segment}
+          </Tooltip>
+        ) : (
+          segment
         );
       })}
     </div>

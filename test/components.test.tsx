@@ -4,8 +4,8 @@ import { useState } from 'react';
 import { renderToString } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
-import { Button, IconButton } from '../src/button';
-import { Chip } from '../src/chip';
+import { Button, buttonStyles, IconButton } from '../src/button';
+import { Chip, chipStyles } from '../src/chip';
 import { Dialog } from '../src/dialog';
 import { Field } from '../src/field';
 import { Input } from '../src/input';
@@ -39,6 +39,46 @@ describe('buttons', () => {
   it('names an icon button from its label', () => {
     render(<IconButton label="Remove">x</IconButton>);
     expect(screen.getByRole('button', { name: 'Remove' })).toBeTruthy();
+  });
+
+  it('shows the label of an icon button as a tooltip, without a provider and only once', async () => {
+    render(
+      <Tooltip label="Remove it">
+        <IconButton label="Remove">x</IconButton>
+      </Tooltip>,
+    );
+
+    await userEvent.tab();
+    expect((await screen.findByRole('tooltip')).textContent).toBe('Remove it');
+    expect(screen.getAllByRole('tooltip')).toHaveLength(1);
+  });
+
+  it('keeps a disabled icon button named and reachable but does nothing', async () => {
+    const run = vi.fn();
+
+    render(
+      <IconButton label="Undo" disabled onClick={run}>
+        x
+      </IconButton>,
+    );
+
+    await userEvent.tab();
+
+    const button = screen.getByRole('button', { name: 'Undo' });
+
+    expect(document.activeElement).toBe(button);
+    expect(button.getAttribute('aria-disabled')).toBe('true');
+    expect((await screen.findByRole('tooltip')).textContent).toBe('Undo');
+    await userEvent.click(button);
+    await userEvent.keyboard('{Enter}');
+    expect(run).not.toHaveBeenCalled();
+  });
+
+  it('shows that a disabled button cannot be pressed', () => {
+    for (const styles of [buttonStyles(), buttonStyles({ variant: 'primary' }), chipStyles()]) {
+      expect(styles).toContain('disabled:cursor-not-allowed');
+      expect(styles).not.toContain('disabled:pointer-events-none');
+    }
   });
 
   it('draws an icon button in its own variant', () => {

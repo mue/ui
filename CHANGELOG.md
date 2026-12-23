@@ -2,6 +2,17 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.4.0
+
+- `IconButton` shows its label as a tooltip. Remove any `Tooltip` with the same words around it; one that is left still shows only once.
+- **Changed:** a disabled `IconButton` uses `aria-disabled` and keeps its place in the tab order. It ignores clicks and keys.
+- Disabled buttons, chips and menu items show the `not-allowed` pointer instead of ignoring it, and no longer change on hover. Leave the `href` out of a disabled link: it isn't blocked for you any more.
+- `Tooltip` works without a `TooltipProvider`, and stays away when a click moves the focus.
+- `Select`: options can have a `note`, and the tick keeps its own column.
+- `Segmented`: options can have a `tooltip`.
+- `Dialog` puts the focus on itself when it opens, not on its close button.
+- Patterns for resetting settings, picking colours, messages, error pages and where to draw lines.
+
 ## 0.3.1
 
 Where the move handle appears on plain text and on cards.
