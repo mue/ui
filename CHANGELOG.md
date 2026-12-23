@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.8
+
+New pattern for widgets.
+
 ## 0.2.7
 
 How to fade changes to the whole background.

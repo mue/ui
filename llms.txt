@@ -26,4 +26,5 @@ Read a component's page before using it. Use tokens, never hex values, and never
 - [Feedback](docs/patterns/feedback.md): Telling people what happened without getting in the way.
 - [Navigation](docs/patterns/navigation.md): Showing people where they are.
 - [Numbers and charts](docs/patterns/numbers-and-charts.md): Showing statistics so they can be read at a glance.
+- [Widgets](docs/patterns/widgets.md): How things on the new tab page behave.
 - [Writing](docs/patterns/writing.md): How Mue sounds.
