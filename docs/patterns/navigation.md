@@ -15,6 +15,7 @@ description: Showing people where they are.
 
 - A sidebar taller than the screen scrolls by itself, with its search box fixed above the list. It must never run over the footer.
 - Start with the open page in view.
+- Every scrollbar in a product looks the same, menus included. Style it once for the whole page. Don't set `scrollbar-width` or `scrollbar-color` on a single list: in Chrome that turns the page's own scrollbar style off.
 - Leave at least 32px below the last thing on a page that scrolls, so it is clear that it has ended.
 
 ## Tabs
