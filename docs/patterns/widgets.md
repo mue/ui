@@ -12,7 +12,7 @@ description: How things on the new tab page behave.
 
 Notes, todo lists and other widgets with controls sit on a glass card, so they stay readable on any photo.
 
-- Give the card a title, and let people rename it. Two cards called "Notes" are hard to tell apart.
+- Give the card a title, and let people rename it by clicking it or from its right-click menu. Two cards called "Notes" are hard to tell apart.
 - Show the card's own buttons on hover or focus, and always on touch screens. Put the same actions in its right-click menu.
 - Grow with the contents up to about half the screen, then scroll.
 
