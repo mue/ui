@@ -10,4 +10,5 @@ Shared tokens and React components, installed from a git tag by the Mue extensio
 - Don't use `dark:`. Add a token with a value for each theme.
 - Files that use hooks, state or Radix start with `'use client'`.
 - Each component has a page in `docs/components/` with usage, accessibility and props, and a line in `llms.txt`. Update them, and `CHANGELOG.md`, with the code.
+- A design decision made in one product belongs here too: update the matching page in `docs/patterns/` even when no component changes.
 - No code comments. Conventional commits.

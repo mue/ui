@@ -3,7 +3,7 @@
 The Mue design system: design tokens and React components shared by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and photo library.
 
 ```bash
-bun add github:mue/ui#v0.2.0 radix-ui lucide-react tw-animate-css
+bun add github:mue/ui#v0.2.1 radix-ui lucide-react tw-animate-css
 ```
 
 ```css

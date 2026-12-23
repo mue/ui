@@ -23,4 +23,6 @@ Read a component's page before using it. Use tokens, never hex values, and never
 - [Tooltip](docs/components/tooltip.md): Names an icon button when you point at it or focus it.
 - [Skeleton](docs/components/skeleton.md): Holds the space while something loads.
 - [Settings](docs/patterns/settings.md): How a page of settings is put together.
+- [Navigation](docs/patterns/navigation.md): Showing people where they are.
+- [Numbers and charts](docs/patterns/numbers-and-charts.md): Showing statistics so they can be read at a glance.
 - [Writing](docs/patterns/writing.md): How Mue sounds.

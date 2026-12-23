@@ -9,3 +9,4 @@ description: How a page of settings is put together.
 - Name the setting by what it does when it's on. Add a description only if the name isn't enough.
 - Show Reset next to a setting only once it has been changed.
 - Prefer a longer page over another level to click through.
+- Leave room below the last group, so people can tell they have reached the end. See [navigation](navigation.md).
