@@ -16,3 +16,10 @@ description: Telling people what happened without getting in the way.
 - Keep a message with a button up for at least 8 seconds, so there is time to read it and reach the button. Others can go after 2 to 3 seconds.
 - Offer **Undo** instead of asking "Are you sure?", wherever it can be undone.
 - Never put something people need to keep, such as an error to report, only in a message that disappears.
+
+## When something can't be shown
+
+- Say so where the content would have been, never with an empty box: "bbc.co.uk can't be shown here".
+- Name what failed, give the reason in one plain line, and offer a way forward, such as **Open site**.
+- If the check could be wrong, let people carry on with **Show anyway**, and remember their choice.
+- Only say something failed when you know it did. When a check has no clear answer, show the content as usual.

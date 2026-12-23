@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.4
+
+What to say when content can't be shown.
+
 ## 0.2.3
 
 How sliders and right-click menus behave.
