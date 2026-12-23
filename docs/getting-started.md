@@ -8,7 +8,7 @@ description: Add the package to a React and Tailwind 4 project.
 Pin a release, so nothing changes until you choose to update.
 
 ```bash
-bun add github:mue/ui#v0.1.0 radix-ui lucide-react tw-animate-css
+bun add github:mue/ui#v0.1.1 radix-ui lucide-react tw-animate-css
 ```
 
 ## Import the theme
@@ -39,6 +39,7 @@ The package ships its source, which the project compiles along with its own code
 
 - **Next.js:** add `transpilePackages: ['@mue/ui']` to the Next config.
 - **Vite with React Compiler:** plugins skip `node_modules` by default, so allow this package through.
+- **Developing the package next to a product:** a local folder install brings a second copy of React, which breaks hooks. Set `resolve.dedupe` to `['react', 'react-dom']`.
 
 ## Without Tailwind's base styles
 

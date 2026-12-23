@@ -20,7 +20,7 @@ const sizes = {
 };
 
 const squares = {
-  sm: 'w-(--size-control-sm) px-0',
+  sm: 'w-(--size-control-sm) px-0 [&_svg]:size-4',
   md: 'w-(--size-control) px-0',
   lg: 'w-(--size-control-lg) px-0',
 };
