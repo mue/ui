@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.2.6
+
+Items in a searchable menu can be clicked again. They were styled as disabled.
+
 ## 0.2.5
 
 Long menus use the product's own scrollbar instead of the browser's default one.

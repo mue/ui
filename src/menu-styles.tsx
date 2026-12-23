@@ -4,4 +4,4 @@ export const menuSurface =
 export const menuList = 'max-h-[260px] overflow-x-hidden overflow-y-auto p-1';
 
 export const menuItem =
-  'box-border flex min-h-9 cursor-pointer items-center gap-3 rounded-[8px] px-2.5 py-1.5 outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-secondary data-[selected=true]:bg-secondary';
+  'box-border flex min-h-9 cursor-pointer items-center gap-3 rounded-[8px] px-2.5 py-1.5 outline-hidden select-none not-data-[disabled=false]:data-disabled:pointer-events-none not-data-[disabled=false]:data-disabled:opacity-50 data-highlighted:bg-secondary data-[selected=true]:bg-secondary';
