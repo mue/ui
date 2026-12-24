@@ -29,6 +29,14 @@ description: How a page of settings is put together.
 - Set an angle by turning a dial that snaps every 15°, with the number beside it.
 - Show every change on the photo straight away.
 
+## Pictures people add
+
+- Use `cardStyles` from the [pack card](../components/pack-card.md) with the picture filling the top, and its size and folder below the name.
+- Choosing a card shows that picture straight away. Mark the one on the page with a 2px `brand` ring.
+- Put a checkbox at the top left, shown on hover, on focus and on touch screens. Put a menu with **Remove** at the top right.
+- Once something is ticked, choosing a card ticks it too. The bar above then says how many are selected, offers **Select all** and **Remove**, and stays in view while people scroll.
+- Show an upload's progress in that bar, and add each picture as it arrives. Never replace the page with a spinner.
+
 ## Resetting everything
 
 - Ask with what it does: "Reset Mue?".
