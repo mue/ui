@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 import { Button, buttonStyles, IconButton } from '../src/button';
 import { Chip, chipStyles } from '../src/chip';
-import { Dialog } from '../src/dialog';
+import { Dialog, DialogFrame, DialogTitle } from '../src/dialog';
 import { Field } from '../src/field';
 import { Input } from '../src/input';
 import { Menu } from '../src/menu';
@@ -180,6 +180,26 @@ describe('overlays', () => {
     expect(screen.getByRole('dialog', { name: 'Reset Mue', description: 'Really?' })).toBeTruthy();
     await userEvent.keyboard('{Escape}');
     expect(close).toHaveBeenCalled();
+  });
+
+  it('keeps a frame open on a click outside only when it is not dismissible', async () => {
+    const close = vi.fn();
+
+    const frame = (dismissible: boolean) => (
+      <DialogFrame open onClose={close} dismissible={dismissible} aria-describedby={undefined}>
+        <DialogTitle>Welcome</DialogTitle>
+      </DialogFrame>
+    );
+
+    const { rerender } = render(frame(false));
+    const overlay = screen.getByRole('dialog', { name: 'Welcome' }).parentElement!;
+
+    await userEvent.click(overlay, { pointerEventsCheck: 0 });
+    expect(close).not.toHaveBeenCalled();
+
+    rerender(frame(true));
+    await userEvent.click(overlay, { pointerEventsCheck: 0 });
+    expect(close).toHaveBeenCalledOnce();
   });
 
   it('puts focus back where it was when a dialog closes', async () => {

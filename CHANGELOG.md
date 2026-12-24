@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.5.0
+
+- New: `DialogFrame` and `DialogTitle`, for a dialog whose contents don't fit `Dialog`, such as a form or a full screen picture. `Dialog` is built on it and hasn't changed. The extension had its own copy.
+
 ## 0.4.0
 
 - `IconButton` shows its label as a tooltip. Remove any `Tooltip` with the same words around it; one that is left still shows only once.
