@@ -4,14 +4,25 @@ import { cn } from 'cn';
 import { Tabs as Primitive } from 'radix-ui';
 import type { ComponentProps, ReactNode } from 'react';
 
+import { glideStyles, useGlide } from './motion';
+
 export const tabStyles =
-  'relative box-border flex h-11 shrink-0 cursor-pointer items-center gap-2 border-0 bg-transparent px-3 text-(length:--text-body) font-medium whitespace-nowrap no-underline outline-hidden transition-colors duration-150 [font-family:inherit] after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-brand after:transition-transform after:duration-300 after:ease-out-expo after:content-[""] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:after:transition-none';
+  'relative box-border flex h-11 shrink-0 cursor-pointer items-center gap-2 border-0 bg-transparent px-3 text-(length:--text-body) font-medium whitespace-nowrap no-underline outline-hidden transition-colors duration-150 [font-family:inherit] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset';
 
 export const tabStateStyles = (active: boolean) => {
-  return active
-    ? 'text-foreground after:scale-x-100'
-    : 'text-muted-foreground after:scale-x-0 hover:text-foreground';
+  return active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground';
 };
+
+export function TabLine({ glide }: { glide: ReturnType<typeof useGlide> }) {
+  return (
+    <span
+      ref={glide}
+      aria-hidden
+      data-glide
+      className={cn(glideStyles, 'inset-x-3 bottom-0 h-0.5 rounded-full bg-brand')}
+    />
+  );
+}
 
 export type Tab<T extends string = string> = { value: T; label: ReactNode; count?: number };
 
@@ -32,6 +43,8 @@ export function Tabs<T extends string>({
   className,
   children,
 }: TabsProps<T>) {
+  const glide = useGlide();
+
   return (
     <Primitive.Root value={value} onValueChange={(next) => onChange(next as T)}>
       <Primitive.List
@@ -49,6 +62,7 @@ export function Tabs<T extends string>({
           >
             {tab.label}
             {tab.count !== undefined && <TabCount>{tab.count}</TabCount>}
+            {tab.value === value && <TabLine glide={glide} />}
           </Primitive.Trigger>
         ))}
       </Primitive.List>

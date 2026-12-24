@@ -3,6 +3,7 @@
 import { cn } from 'cn';
 import { useId, type ReactNode } from 'react';
 
+import { glideStyles, useGlide } from './motion';
 import { Tooltip } from './tooltip';
 
 export type SegmentedOption<T extends string = string> = {
@@ -28,13 +29,14 @@ export function Segmented<T extends string>({
   className,
 }: SegmentedProps<T>) {
   const group = useId();
+  const glide = useGlide();
 
   return (
     <div
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'inline-flex max-w-full rounded-(--radius-control) bg-muted p-[3px]',
+        'isolate inline-flex max-w-full rounded-(--radius-control) bg-muted p-[3px]',
         className,
       )}
     >
@@ -46,11 +48,21 @@ export function Segmented<T extends string>({
             key={option.value}
             className={cn(
               'relative box-border flex h-[30px] flex-auto cursor-pointer items-center justify-center gap-1.5 rounded-[8px] px-3 text-(length:--text-label) font-medium whitespace-nowrap transition-colors duration-150 has-focus-visible:ring-2 has-focus-visible:ring-ring [&_svg]:size-3.5 [&_svg]:shrink-0',
-              selected
-                ? 'bg-background text-foreground ring-1 ring-border'
-                : 'text-muted-foreground hover:text-foreground',
+              selected ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
             )}
           >
+            {selected && (
+              <span
+                ref={glide}
+                aria-hidden
+                data-glide
+                className={cn(
+                  glideStyles,
+                  'inset-0 -z-1 rounded-[8px] bg-background ring-1 ring-border',
+                )}
+              />
+            )}
+
             <input
               type="radio"
               name={group}

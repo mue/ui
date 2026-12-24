@@ -23,6 +23,7 @@ Read a component's page before using it. Use tokens, never hex values, and never
 - [Menu](docs/components/menu.md): A list of actions that opens from a button.
 - [Tooltip](docs/components/tooltip.md): Names an icon button when you point at it or focus it.
 - [Skeleton](docs/components/skeleton.md): Holds the space while something loads.
+- [Motion helpers](docs/components/motion.md): Highlights that move to the next thing instead of jumping.
 - [Settings](docs/patterns/settings.md): How a page of settings is put together.
 - [Feedback](docs/patterns/feedback.md): Telling people what happened without getting in the way.
 - [Navigation](docs/patterns/navigation.md): Showing people where they are.

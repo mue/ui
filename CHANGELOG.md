@@ -2,6 +2,12 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.6.0
+
+- New: `motion`, for highlights that move instead of jumping. `useGlide` slides what marks the selected item to its new place, `Trail` is one highlight that follows the pointer or the focus, and `popStyles` lets a small sign appear.
+- `Segmented` and `Tabs` slide their mark from one option to the next.
+- **Changed:** `tabStyles` no longer draws the line. Put a `TabLine` in the active tab, with one `useGlide()` for the row.
+
 ## 0.5.0
 
 - New: `DialogFrame` and `DialogTitle`, for a dialog whose contents don't fit `Dialog`, such as a form or a full screen picture. `Dialog` is built on it and hasn't changed. The extension had its own copy.

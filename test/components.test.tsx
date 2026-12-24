@@ -10,6 +10,7 @@ import { Dialog, DialogFrame, DialogTitle } from '../src/dialog';
 import { Field } from '../src/field';
 import { Input } from '../src/input';
 import { Menu } from '../src/menu';
+import { Trail } from '../src/motion';
 import { PackCard, PackIcon, packTitleStyles } from '../src/pack-card';
 import { Segmented } from '../src/segmented';
 import { Select } from '../src/select';
@@ -317,5 +318,51 @@ describe('pack cards', () => {
     );
 
     expect(container.querySelector('[data-src="/a.png"]')).toBeTruthy();
+  });
+});
+
+describe('motion', () => {
+  it('follows the pointer with one highlight, and hides when it leaves', () => {
+    render(
+      <div data-testid="area" className="relative">
+        <Trail item="button" />
+        <button>One</button>
+        <button>Two</button>
+        <p>Between</p>
+      </div>,
+    );
+
+    const area = screen.getByTestId('area');
+    const mark = area.querySelector<HTMLElement>('[data-glide]')!;
+
+    expect(area.dataset.trail).toBe('');
+    expect(mark.style.opacity).toBe('0');
+
+    fireEvent.pointerOver(screen.getByText('One'));
+    expect(mark.style.opacity).toBe('1');
+
+    fireEvent.pointerOver(screen.getByText('Between'));
+    expect(mark.style.opacity).toBe('0');
+
+    fireEvent.pointerOver(screen.getByText('Two'));
+    fireEvent.pointerLeave(area);
+    expect(mark.style.opacity).toBe('0');
+  });
+
+  it('marks only the selected option', () => {
+    const options = [
+      { value: 'a', label: 'A' },
+      { value: 'b', label: 'B' },
+    ];
+
+    const { container, rerender } = render(
+      <Segmented label="Pick" value="a" options={options} onChange={() => {}} />,
+    );
+
+    rerender(<Segmented label="Pick" value="b" options={options} onChange={() => {}} />);
+    const marks = container.querySelectorAll('[data-glide]');
+
+    expect(marks).toHaveLength(1);
+    expect(marks[0]?.closest('label')?.textContent).toBe('B');
   });
 });
