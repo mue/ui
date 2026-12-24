@@ -27,6 +27,18 @@ Notes, todo lists and other widgets with controls sit on a glass card, so they s
 - Double-clicking a widget edits it, except on its text fields, links and buttons, where a double click already means something.
 - Dragging is never the only way. **Edit** in the right-click menu moves widgets with buttons and arrow keys, for keyboards and touch screens.
 
+## Things from the marketplace
+
+People shouldn't have to visit a shop. Show marketplace items on the page where that kind of thing is chosen, after Mue's own.
+
+- Use the same card, picture and button as Mue's own items. Add who made it, and nothing else that sets it apart.
+- Give them their own heading, "From the marketplace", so it's clear Mue didn't make them all.
+- A picture shows the real thing from saved data. It never asks another site before someone agrees.
+- Adding takes one click. Ask first only when there is something to decide, such as a site it will contact.
+- Stay on the page after adding, so people can add more.
+- While a list loads, show its shapes. If it can't load, leave Mue's own items as they are.
+- Nothing is fetched until the page that needs it opens.
+
 ## Contents that change
 
 - Don't leave things ticking. Show seconds only when people ask for them.
