@@ -27,13 +27,15 @@ Use `PackTile` for the small version in a list, and `PackIcon` for the icon alon
 **Do**
 
 - Put the link or button that opens the pack in `title`, with `packTitleStyles`. It makes the whole card clickable.
-- Use `action` for the one thing people can do without opening it, such as adding it to their favourites.
+- Use `action`, at the top right, for adding the pack without opening it. Show a tick there once it has been added.
+- Use `mark`, at the top left, for what people note about a pack without adding it, such as a favourite.
+- Give both corners `packActionStyles`, and keep them in the same place everywhere, even when a card only has one.
 - Use `footer` for the controls of a pack that is already installed.
 - Use `dimmed` for a pack that is turned off.
 
 **Don't**
 
-- Put more than one button in `action`.
+- Put more than one button in `action` or `mark`.
 - Leave out `name`. Its initials show when there is no icon or it can't be loaded.
 
 ## Accessibility
@@ -50,6 +52,7 @@ The icon is hidden from screen readers, because the title names the pack. Links 
 | `colour`  | `string`                  | optional |
 | `byline`  | `ReactNode`               | optional |
 | `caption` | `ReactNode`               | optional |
+| `mark`    | `ReactNode`               | optional |
 | `action`  | `ReactNode`               | optional |
 | `footer`  | `ReactNode`               | optional |
 | `dimmed`  | `boolean`                 | `false`  |

@@ -2,6 +2,12 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.7.0
+
+- `PackCard`: `mark` is a second corner, at the top left. Favourites go there, and `action` at the top right is for adding.
+- New: `packActionStyles`, the round button both corners use.
+- `--text-heading` is 17px, so section headings stand apart from the 14px names below them.
+
 ## 0.6.0
 
 - New: `motion`, for highlights that move instead of jumping. `useGlide` slides what marks the selected item to its new place, `Trail` is one highlight that follows the pointer or the focus, and `popStyles` lets a small sign appear.

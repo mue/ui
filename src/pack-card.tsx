@@ -19,6 +19,9 @@ export const cardStyles = cn(
 export const packTitleStyles =
   'm-0 line-clamp-2 cursor-pointer border-0 bg-transparent p-0 text-start text-[15px] leading-snug font-semibold text-inherit no-underline outline-hidden transition-colors duration-150 [font-family:inherit] group-hover/card:text-brand-ink after:absolute after:inset-0 after:rounded-(--radius-panel) after:content-[""] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset';
 
+export const packActionStyles =
+  'box-border grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-[opacity,color] duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring';
+
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/).slice(0, 2);
 
@@ -113,6 +116,7 @@ type PackCardProps = Omit<ComponentProps<'article'>, 'title'> &
     colour?: string;
     byline?: ReactNode;
     caption?: ReactNode;
+    mark?: ReactNode;
     action?: ReactNode;
     footer?: ReactNode;
     dimmed?: boolean;
@@ -126,6 +130,7 @@ export function PackCard({
   title,
   byline,
   caption,
+  mark,
   action,
   footer,
   dimmed = false,
@@ -152,6 +157,7 @@ export function PackCard({
         />
       </div>
 
+      {mark && <div className="absolute start-2.5 top-2.5 z-1">{mark}</div>}
       {action && <div className="absolute end-2.5 top-2.5 z-1">{action}</div>}
 
       <div className={cn('flex flex-1 flex-col p-4', dimmed && 'text-muted-foreground')}>
