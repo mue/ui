@@ -33,6 +33,7 @@ People shouldn't have to visit a shop. Show marketplace items on the page where 
 
 - Use the same card, picture and button as Mue's own items. Add who made it, and nothing else that sets it apart.
 - Give them their own heading, "From the marketplace", so it's clear Mue didn't make them all.
+- Show two rows, with a search box beside the heading that looks through everything of that kind. Put the button that opens Discover below the list, where people are once they have looked.
 - A picture shows the real thing from saved data. It never asks another site before someone agrees.
 - Adding takes one click. Ask first only when there is something to decide, such as a site it will contact.
 - Stay on the page after adding, so people can add more.
