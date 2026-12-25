@@ -7,8 +7,10 @@ description: Showing people where they are.
 
 - Group pages under short headings. The heading of the open group uses `foreground`, and everything else that isn't open uses `muted-foreground`.
 - Indent the pages in a group and draw a one pixel `border` line down their left side. Mark the open page with a two pixel `brand` line on top of it, 20px tall, and `foreground` text.
-- Where a sidebar has icons and no nested pages, as in the extension's settings, fill the open row with `secondary` and colour its icon `brand-ink` instead.
+- Where a sidebar has icons and no nested pages, as in the extension's settings, fill the open row with `secondary`, mixed with 8% `foreground` so it can be seen moving, and colour its icon `brand-ink` instead.
 - Mark only one thing. A filled heading and a marked page together look like two choices.
+- Slide the mark to the page that opens. See [changing pages](../foundations/motion.md).
+- One faint highlight follows the pointer, with `Trail` in `secondary` at 60%. Let the rows touch, with a pseudo-element over the gap, or it fades out between them.
 - Set `aria-current="page"` on the open page.
 
 ## Scrolling
