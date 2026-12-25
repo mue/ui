@@ -5,6 +5,7 @@ import { DropdownMenu } from 'radix-ui';
 import type { ReactNode } from 'react';
 
 import { menuItem, menuList, menuSurface } from './menu-styles';
+import { Trail } from './motion';
 
 type MenuEntry = {
   label: string;
@@ -33,8 +34,10 @@ export function Menu({ trigger, items, align = 'end' }: MenuProps) {
         <DropdownMenu.Content
           align={align}
           sideOffset={4}
-          className={cn(menuSurface, menuList, 'min-w-40')}
+          className={cn(menuSurface, menuList, 'relative isolate min-w-40')}
         >
+          <Trail follow="focus" item='[role="menuitem"]' />
+
           {items.map((item, index) => {
             if (item === 'separator') {
               return (

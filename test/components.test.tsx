@@ -10,7 +10,7 @@ import { Dialog, DialogFrame, DialogTitle } from '../src/dialog';
 import { Field } from '../src/field';
 import { Input } from '../src/input';
 import { Menu } from '../src/menu';
-import { Trail } from '../src/motion';
+import { crossFade, Trail } from '../src/motion';
 import { PackCard, PackIcon, packTitleStyles } from '../src/pack-card';
 import { Segmented } from '../src/segmented';
 import { Select } from '../src/select';
@@ -347,6 +347,68 @@ describe('motion', () => {
     fireEvent.pointerOver(screen.getByText('Two'));
     fireEvent.pointerLeave(area);
     expect(mark.style.opacity).toBe('0');
+  });
+
+  it('measures an item inside another positioned one from the area itself', () => {
+    render(
+      <nav data-testid="area" className="relative">
+        <Trail item="a" />
+        <ul data-testid="list">
+          <li>
+            <a href="#one">One</a>
+          </li>
+        </ul>
+      </nav>,
+    );
+
+    const area = screen.getByTestId('area');
+    const list = screen.getByTestId('list');
+    const link = screen.getByText('One');
+    const place = (element: HTMLElement, top: number, parent: HTMLElement) => {
+      Object.defineProperties(element, {
+        offsetTop: { value: top },
+        offsetLeft: { value: 0 },
+        offsetParent: { value: parent },
+      });
+    };
+
+    place(list, 100, area);
+    place(link, 20, list);
+    fireEvent.pointerOver(link);
+
+    expect(area.querySelector<HTMLElement>('[data-glide]')!.style.transform).toBe(
+      'translate(0px, 120px)',
+    );
+  });
+
+  it('blends a change, or just makes it where that is not possible or wanted', async () => {
+    const change = vi.fn();
+
+    const start = vi.fn((run: () => void) => {
+      run();
+      return { ready: Promise.resolve() };
+    });
+
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    crossFade(change);
+    expect(change).toHaveBeenCalledTimes(1);
+
+    Object.assign(document, { startViewTransition: start });
+    crossFade(change);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(document.documentElement.classList).toContain('blending');
+
+    await Promise.resolve();
+    expect(document.documentElement.classList).not.toContain('blending');
+
+    document.body.classList.add('no-animations');
+    crossFade(change);
+    expect(start).toHaveBeenCalledTimes(1);
+    expect(change).toHaveBeenCalledTimes(3);
+
+    document.body.classList.remove('no-animations');
+    Reflect.deleteProperty(document, 'startViewTransition');
+    vi.unstubAllGlobals();
   });
 
   it('marks only the selected option', () => {

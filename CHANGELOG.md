@@ -2,6 +2,14 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.8.0
+
+- New in `motion`: `useCarryingGlide` changes the colour of words exactly where the mark covers them. `crossFade` blends from one look to the next, such as a theme. `nudgeStyles` moves an arrow a little when its link or button is pointed at.
+- `Menu` and `Select` have one highlight that slides from item to item. The arrow of a `Select` turns when it is open.
+- `Trail` finds items inside other positioned elements, and shows itself when something in its area already has the focus.
+- `theme.css` stops transitions while `crossFade` takes its picture of the page.
+- Motion says how pages change, and navigation how a sidebar's highlight moves.
+
 ## 0.7.0
 
 - `PackCard`: `mark` is a second corner, at the top left. Favourites go there, and `action` at the top right is for adding.

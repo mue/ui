@@ -7,6 +7,7 @@ import { Select as Primitive } from 'radix-ui';
 import { useField } from './field';
 import { inputStyles } from './input';
 import { menuCheck, menuItem, menuList, menuNote, menuSurface } from './menu-styles';
+import { Trail } from './motion';
 
 export type SelectOption<T extends string = string> = {
   value: T;
@@ -53,7 +54,7 @@ export function Select<T extends string>({
         aria-label={label}
         className={cn(
           inputStyles,
-          'flex cursor-pointer items-center justify-between gap-2 pe-2.5 text-start data-[state=open]:ring-border',
+          'group/select flex cursor-pointer items-center justify-between gap-2 pe-2.5 text-start data-[state=open]:ring-border',
           className,
         )}
       >
@@ -61,7 +62,10 @@ export function Select<T extends string>({
           {options[index]?.label ?? <span className="text-muted-foreground">{placeholder}</span>}
         </span>
 
-        <ChevronDownIcon aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+        <ChevronDownIcon
+          aria-hidden
+          className="size-4 shrink-0 text-muted-foreground transition-[rotate] duration-200 ease-out-expo group-data-[state=open]/select:rotate-180 motion-reduce:transition-none"
+        />
       </Primitive.Trigger>
 
       <Primitive.Portal>
@@ -74,7 +78,9 @@ export function Select<T extends string>({
             'max-w-[min(360px,90vw)] min-w-(--radix-select-trigger-width)',
           )}
         >
-          <Primitive.Viewport className={menuList}>
+          <Primitive.Viewport className={cn(menuList, 'relative isolate')}>
+            <Trail follow="focus" item='[role="option"]' />
+
             {options.map((option, position) => (
               <Primitive.Item
                 key={option.value}

@@ -92,7 +92,7 @@ describe('classes', () => {
 
 describe('docs', () => {
   const index = readFileSync(resolve(root, 'llms.txt'), 'utf8');
-  const helpers = new Set(['menu-styles.tsx']);
+  const helpers = new Set(['menu-styles.tsx', 'motion-styles.tsx']);
 
   it.each(files.filter((file) => !helpers.has(file)))('%s has a page and a listing', (file) => {
     const page = `docs/components/${file.replace('.tsx', '.md')}`;

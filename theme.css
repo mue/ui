@@ -95,3 +95,12 @@
     --ring: #ff7a4d;
   }
 }
+
+@layer base {
+  .blending,
+  .blending *,
+  .blending *::before,
+  .blending *::after {
+    transition: none !important;
+  }
+}

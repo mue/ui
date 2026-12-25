@@ -21,6 +21,7 @@ When a mark shows which of a few things is chosen, slide it to the new one. It s
 - In menus and grids of small buttons, let one hover highlight follow the pointer or the arrow keys with `Trail`. It fades in where the pointer enters, and doesn't fly in from its last place.
 - Don't do this for things people press once in a while, in long lists of cards, or on the photo.
 - Nothing runs while it stands still, and moving it must not draw the component again.
+- An arrow in a link or button moves 2px the way it points, with `nudgeStyles`. Use the same everywhere, and nothing else on hover but colour.
 - A small sign that something worked, such as a tick, may pop in with `popStyles`. One per action.
 
 ## Changing pages
