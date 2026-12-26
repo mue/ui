@@ -37,6 +37,11 @@ description: How a page of settings is put together.
 - Once something is ticked, choosing a card ticks it too. The bar above then says how many are selected, offers **Select all** and **Remove**, and stays in view while people scroll.
 - Show an upload's progress in that bar, and add each picture as it arrives. Never replace the page with a spinner.
 
+## Choosing what to include
+
+- Use checkboxes in a dialog where people tick what goes along, such as sharing a setup. Draw them 18px with a 6px corner, filled with `brand` when ticked. Never leave them to the browser.
+- When one choice rules out others, turn those off where they are. Never remove them, because the dialog would change size under the pointer.
+
 ## Resetting everything
 
 - Ask with what it does: "Reset Mue?".
