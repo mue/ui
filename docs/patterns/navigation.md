@@ -15,6 +15,7 @@ description: Showing people where they are.
 
 ## Scrolling
 
+- Tabs for a whole page go on to a second line when they don't fit, as on a phone. Don't scroll them sideways or fade them at the edge: that hides some of them.
 - A sidebar taller than the screen scrolls by itself, with its search box fixed above the list. It must never run over the footer.
 - Start with the open page in view.
 - Every scrollbar in a product looks the same, menus included. Style it once for the whole page. Don't set `scrollbar-width` or `scrollbar-color` on a single list: in Chrome that turns the page's own scrollbar style off.
