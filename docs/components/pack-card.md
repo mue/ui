@@ -28,8 +28,8 @@ Use `PackTile` for the small version in a list, and `PackIcon` for the icon alon
 
 - Put the link or button that opens the pack in `title`, with `packTitleStyles`. It makes the whole card clickable.
 - Use `action`, at the top right, for adding the pack without opening it. Show a tick there once it has been added.
-- Use `mark`, at the top left, for what people note about a pack without adding it, such as a favourite.
-- Give both corners `packActionStyles`, and keep them in the same place everywhere, even when a card only has one.
+- Use `mark`, at the top left, for what people note about a pack without adding it. In the marketplace that is a bookmark, to save it for later. A heart is for the photo or quote people keep on their page.
+- Give both corners a [Tooltip](tooltip.md) and `packActionStyles`, and keep them in the same place everywhere, even when a card only has one.
 - Use `picture` when the item is better shown than named, such as a theme in its own colours. It fills the space of the icon, and everything else about the card stays the same.
 - Use `footer` for the controls of a pack that is already installed.
 - Use `dimmed` for a pack that is turned off.
@@ -37,7 +37,7 @@ Use `PackTile` for the small version in a list, and `PackIcon` for the icon alon
 **Don't**
 
 - Put more than one button in `action` or `mark`.
-- Give one kind of item a card of its own. People expect the favourite and the button to add in the same corners on every page.
+- Give one kind of item a card of its own. People expect the bookmark and the button to add in the same corners on every page.
 - Leave out `name`. Its initials show when there is no icon or it can't be loaded.
 
 ## Accessibility
