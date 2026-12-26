@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.9.1
+
+The space around `packActionStyles` that can be pressed no longer covers a checkbox inside it.
+
 ## 0.9.0
 
 - `PackCard`: `picture` takes the place of the icon, so a theme can use the same card as everything else in the marketplace.

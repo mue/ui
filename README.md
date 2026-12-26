@@ -15,7 +15,7 @@ It holds the colours, sizes, type and components once, so the products look the 
 ## Installing
 
 ```bash
-bun add github:mue/ui#v0.9.0 radix-ui lucide-react tw-animate-css
+bun add github:mue/ui#v0.9.1 radix-ui lucide-react tw-animate-css
 ```
 
 ```css

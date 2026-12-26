@@ -20,7 +20,7 @@ export const packTitleStyles =
   'm-0 line-clamp-2 cursor-pointer border-0 bg-transparent p-0 text-start text-[15px] leading-snug font-semibold text-inherit no-underline outline-hidden transition-colors duration-150 [font-family:inherit] group-hover/card:text-brand-ink after:absolute after:inset-0 after:rounded-(--radius-panel) after:content-[""] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset';
 
 export const packActionStyles =
-  'relative box-border grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[15px] text-foreground transition-[opacity,color] duration-150 before:absolute before:-inset-1.5 before:rounded-full before:content-[""] hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring';
+  'relative isolate box-border grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[15px] text-foreground transition-[opacity,color] duration-150 before:absolute before:-inset-1.5 before:-z-1 before:rounded-full before:content-[""] hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring';
 
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/).slice(0, 2);
