@@ -18,7 +18,7 @@ Read a component's page before using it. Use tokens, never hex values, and never
 - [Tabs](docs/components/tabs.md): Moves between views of the same thing.
 - [Chip](docs/components/chip.md): Turns a filter on or off.
 - [Panel](docs/components/panel.md): A card that groups related things.
-- [Pack card](docs/components/pack-card.md): A photo pack, quote pack or preset in the marketplace.
+- [Pack card](docs/components/pack-card.md): A photo pack, quote pack, theme or setup in the marketplace.
 - [Dialog](docs/components/dialog.md): Asks for a decision before anything else can happen.
 - [Menu](docs/components/menu.md): A list of actions that opens from a button.
 - [Tooltip](docs/components/tooltip.md): Names an icon button when you point at it or focus it.

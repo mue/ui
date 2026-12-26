@@ -2,6 +2,12 @@
 
 This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
 
+## 0.9.0
+
+- `PackCard`: `picture` takes the place of the icon, so a theme can use the same card as everything else in the marketplace.
+- `packActionStyles` is 28px instead of 36px. It can still be pressed a little outside its edge.
+- How to keep text readable on a photo.
+
 ## 0.8.0
 
 - New in `motion`: `useCarryingGlide` changes the colour of words exactly where the mark covers them. `crossFade` blends from one look to the next, such as a theme. `nudgeStyles` moves an arrow a little when its link or button is pointed at.

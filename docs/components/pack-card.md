@@ -1,6 +1,6 @@
 ---
 title: Pack card
-description: A photo pack, quote pack or preset in the marketplace.
+description: A photo pack, quote pack, theme or setup in the marketplace.
 ---
 
 ```tsx
@@ -30,17 +30,19 @@ Use `PackTile` for the small version in a list, and `PackIcon` for the icon alon
 - Use `action`, at the top right, for adding the pack without opening it. Show a tick there once it has been added.
 - Use `mark`, at the top left, for what people note about a pack without adding it, such as a favourite.
 - Give both corners `packActionStyles`, and keep them in the same place everywhere, even when a card only has one.
+- Use `picture` when the item is better shown than named, such as a theme in its own colours. It fills the space of the icon, and everything else about the card stays the same.
 - Use `footer` for the controls of a pack that is already installed.
 - Use `dimmed` for a pack that is turned off.
 
 **Don't**
 
 - Put more than one button in `action` or `mark`.
+- Give one kind of item a card of its own. People expect the favourite and the button to add in the same corners on every page.
 - Leave out `name`. Its initials show when there is no icon or it can't be loaded.
 
 ## Accessibility
 
-The icon is hidden from screen readers, because the title names the pack. Links in `byline` need `relative z-1` to sit above the link that covers the card.
+The icon is hidden from screen readers, because the title names the pack. Give a `picture` `aria-hidden` for the same reason. The corner buttons are 28px, and can be pressed 6px around them. Links in `byline` need `relative z-1` to sit above the link that covers the card.
 
 ## Props
 
@@ -50,6 +52,7 @@ The icon is hidden from screen readers, because the title names the pack. Links 
 | `title`   | `ReactNode`               | required |
 | `src`     | `string`                  | optional |
 | `colour`  | `string`                  | optional |
+| `picture` | `ReactNode`               | optional |
 | `byline`  | `ReactNode`               | optional |
 | `caption` | `ReactNode`               | optional |
 | `mark`    | `ReactNode`               | optional |

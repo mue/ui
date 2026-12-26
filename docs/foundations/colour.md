@@ -35,3 +35,7 @@ In Mue people can replace orange with any colour. Mue then sets `brand`, `brand-
 - A fill is moved towards black or white until it has a contrast of 3:1 with the card behind it, and `brand-ink` and `ring` until they have 4.5:1.
 - Text on the accent is black or white, whichever is easier to read. Use `primary-foreground`, never a fixed colour.
 - Don't use the accent alone to say that something is wrong. Use `destructive`.
+
+## Text on a photo
+
+Darken the whole photo behind its title, not only the edge the text starts from. A header or a cover uses `rgb(10 10 10)`, from 90% behind the text to no less than 45% on the far side, and white text. Check it with a busy, bright photo such as a city at night.

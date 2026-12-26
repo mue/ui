@@ -20,7 +20,7 @@ export const packTitleStyles =
   'm-0 line-clamp-2 cursor-pointer border-0 bg-transparent p-0 text-start text-[15px] leading-snug font-semibold text-inherit no-underline outline-hidden transition-colors duration-150 [font-family:inherit] group-hover/card:text-brand-ink after:absolute after:inset-0 after:rounded-(--radius-panel) after:content-[""] focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset';
 
 export const packActionStyles =
-  'box-border grid size-9 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[18px] text-foreground transition-[opacity,color] duration-150 hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring';
+  'relative box-border grid size-7 cursor-pointer place-items-center rounded-full border-0 bg-background/90 p-0 text-[15px] text-foreground transition-[opacity,color] duration-150 before:absolute before:-inset-1.5 before:rounded-full before:content-[""] hover:text-brand-ink focus-visible:ring-2 focus-visible:ring-ring';
 
 const initials = (name: string) => {
   const words = name.trim().split(/\s+/).slice(0, 2);
@@ -113,6 +113,7 @@ export function PackTile({ colour, dimmed, className, ...icon }: PackTileProps) 
 type PackCardProps = Omit<ComponentProps<'article'>, 'title'> &
   Omit<PackIconProps, 'className'> & {
     title: ReactNode;
+    picture?: ReactNode;
     colour?: string;
     byline?: ReactNode;
     caption?: ReactNode;
@@ -128,6 +129,7 @@ export function PackCard({
   image,
   colour,
   title,
+  picture,
   byline,
   caption,
   mark,
@@ -144,17 +146,19 @@ export function PackCard({
       <div
         style={style}
         className={cn(
-          'grid aspect-[4/3] shrink-0 place-items-center transition-[opacity,filter] duration-200',
+          'grid aspect-[4/3] shrink-0 place-items-center overflow-hidden transition-[opacity,filter] duration-200',
           background,
           dimmed && 'opacity-50 grayscale',
         )}
       >
-        <PackIcon
-          name={name}
-          src={src}
-          image={image}
-          className="size-16 rounded-[16px] text-[20px] shadow-[0_10px_28px_-10px_rgb(0_0_0/50%)] transition-transform duration-500 ease-out-expo group-hover/card:scale-105 motion-reduce:transition-none sm:size-18"
-        />
+        {picture ?? (
+          <PackIcon
+            name={name}
+            src={src}
+            image={image}
+            className="size-16 rounded-[16px] text-[20px] shadow-[0_10px_28px_-10px_rgb(0_0_0/50%)] transition-transform duration-500 ease-out-expo group-hover/card:scale-105 motion-reduce:transition-none sm:size-18"
+          />
+        )}
       </div>
 
       {mark && <div className="absolute start-2.5 top-2.5 z-1">{mark}</div>}

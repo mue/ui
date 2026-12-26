@@ -276,6 +276,15 @@ it('renders on the server', () => {
 });
 
 describe('pack cards', () => {
+  it('shows a picture in place of the icon', () => {
+    const { container } = render(
+      <PackCard name="Deep Sea" title="Deep Sea" picture={<span data-testid="picture" />} />,
+    );
+
+    expect(screen.getByTestId('picture')).toBeTruthy();
+    expect(container.textContent).toBe('Deep Sea');
+  });
+
   it('shows what it is given and keeps the title a link', () => {
     render(
       <PackCard
