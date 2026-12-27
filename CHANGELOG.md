@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Some versions may contain breaking changes, so look carefully!
 
+## 0.9.2
+
+- `Segmented` now puts options on a second row when they don't fit, so longer words in other languages no longer run off the edge.
+
 ## 0.9.1
 
 - The expanded press area of `packActionStyles` now sits behind the card contents so it does not cover or block a checkbox.
@@ -25,7 +29,7 @@ This project follows [semantic versioning](https://semver.org). Some versions ma
 - `mark` has been added to the top left corner of `PackCard`. Favourites go there, and `action` at the top right is for adding.
 - Added `packActionStyles`, which is the round button both corners use.
 - `--text-heading` is now 17px, so section headings stand apart from the 14px names below them.
- 
+
 ## 0.6.0
 
 - `motion` has been added for highlights that move instead of jumping: `useGlide` slides what marks the selected item to its new place, `Trail` is a highlight that follows the pointer or the focus, and `popStyles` lets a small sign appear.

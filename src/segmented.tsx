@@ -36,7 +36,7 @@ export function Segmented<T extends string>({
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'isolate inline-flex max-w-full rounded-(--radius-control) bg-muted p-[3px]',
+        'isolate inline-flex max-w-full flex-wrap rounded-(--radius-control) bg-muted p-[3px]',
         className,
       )}
     >

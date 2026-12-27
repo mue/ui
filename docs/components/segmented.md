@@ -29,6 +29,10 @@ import { Segmented } from '@mue/ui/segmented';
 
 - Use it to move between pages or sections. Use [tabs](tabs.md).
 
+## Long labels
+
+Options move to a second row when they don't fit, because words are often longer in other languages. Never shorten them or let the group scroll. Leave room for a second row, and try it in a narrow space with a longer language such as Turkish or German.
+
 ## Accessibility
 
 It is a group of radio buttons, so the arrow keys move between options.

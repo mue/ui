@@ -15,7 +15,7 @@ Used by the [extension](https://github.com/mue/mue), [website](https://github.co
 ## Installing
 
 ```bash
-bun add github:mue/ui#v0.9.1 radix-ui lucide-react tw-animate-css
+bun add github:mue/ui#v0.9.2 radix-ui lucide-react tw-animate-css
 ```
 
 ```css
