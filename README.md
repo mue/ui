@@ -1,8 +1,8 @@
-![One look for every Mue. The design system documentation in light and dark](.github/banner.webp)
+![Mue banner](.github/banner.webp)
 
 <h1 align="center">Mue UI</h1>
 
-<p align="center">The Mue design system: tokens and React components shared by every Mue product.</p>
+<p align="center">Shared tokens and design components for the Mue ecosystem.</p>
 
 <p align="center">
   <a href="https://muetab.com/docs/design">Documentation</a> ·
@@ -10,7 +10,7 @@
   <a href="https://discord.gg/zv8C9F8">Discord</a>
 </p>
 
-It holds the colours, sizes, type and components once, so the products look the same and a change reaches all of them. Used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and photo library.
+Used by the [extension](https://github.com/mue/mue), [website](https://github.com/mue/website) and photo library.
 
 ## Installing
 
@@ -30,15 +30,15 @@ import { Button } from '@mue/ui/button';
 <Button variant="primary">Save</Button>;
 ```
 
-Start with [getting started](docs/getting-started.md), then see the [foundations](docs/foundations) and [components](docs/components).
+Start with [getting started](docs/getting-started.md), then read the [foundations](docs/foundations) and [components](docs/components) pages.
 
 ## Development
 
-You need [Bun](https://bun.sh).
+Requirements: [Bun](https://bun.sh)
 
 ```bash
 bun install
-bun run check   # formatting, lint, types and tests
+bun run check   # runs formatter, lint, types and tests
 ```
 
 ## Releasing
@@ -53,4 +53,4 @@ Pull requests are welcome. Read the [contributing guidelines](https://github.com
 
 ## License
 
-[BSD-3-Clause](LICENSE) © The Mue Authors
+[BSD-3-Clause](LICENSE)

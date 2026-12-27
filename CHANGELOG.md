@@ -1,127 +1,127 @@
 # Changelog
 
-This project follows [semantic versioning](https://semver.org). Before 1.0, a minor version may include breaking changes, and they are listed here.
+This project follows [semantic versioning](https://semver.org). Some versions may contain breaking changes, so look carefully!
 
 ## 0.9.1
 
-The space around `packActionStyles` that can be pressed no longer covers a checkbox inside it.
+- The expanded press area of `packActionStyles` now sits behind the card contents so it does not cover or block a checkbox.
 
 ## 0.9.0
 
-- `PackCard`: `picture` takes the place of the icon, so a theme can use the same card as everything else in the marketplace.
-- `packActionStyles` is 28px instead of 36px. It can still be pressed a little outside its edge.
-- How to keep text readable on a photo.
+- Added `picture` to `PackCard`, so themes and other visual packs can replace the default icon while keeping the same card layout.
+- Changed `packActionStyles` to 28px, with a 6px press area around it.
+- Added a guide on how to keep text readable when it appears over a photo.
 
 ## 0.8.0
 
-- New in `motion`: `useCarryingGlide` changes the colour of words exactly where the mark covers them. `crossFade` blends from one look to the next, such as a theme. `nudgeStyles` moves an arrow a little when its link or button is pointed at.
-- `Menu` and `Select` have one highlight that slides from item to item. The arrow of a `Select` turns when it is open.
-- `Trail` finds items inside other positioned elements, and shows itself when something in its area already has the focus.
-- `theme.css` stops transitions while `crossFade` takes its picture of the page.
-- Motion says how pages change, and navigation how a sidebar's highlight moves.
+- New features added to `motion`: `useCarryingGlide` changes the colour of words where the mark covers them. `crossFade` blends from one look to the next (such as switching themes). `nudgeStyles` moves an arrow a little when its link or button is pointed at.
+- `Menu` and `Select` now have one highlight that slides from item to item. The arrow of a `Select` alsoturns when it is open.
+- `Trail` now finds items inside other positioned elements, and shows itself when something in its area already has the focus.
+- `theme.css` now stops transitions while `crossFade` takes its picture of the page.
+- Motion documentation has been updated to explain how pages change, and navigation now documents how a sidebar's highlight moves.
 
 ## 0.7.0
 
-- `PackCard`: `mark` is a second corner, at the top left. Favourites go there, and `action` at the top right is for adding.
-- New: `packActionStyles`, the round button both corners use.
-- `--text-heading` is 17px, so section headings stand apart from the 14px names below them.
-
+- `mark` has been added to the top left corner of `PackCard`. Favourites go there, and `action` at the top right is for adding.
+- Added `packActionStyles`, which is the round button both corners use.
+- `--text-heading` is now 17px, so section headings stand apart from the 14px names below them.
+ 
 ## 0.6.0
 
-- New: `motion`, for highlights that move instead of jumping. `useGlide` slides what marks the selected item to its new place, `Trail` is one highlight that follows the pointer or the focus, and `popStyles` lets a small sign appear.
-- `Segmented` and `Tabs` slide their mark from one option to the next.
-- **Changed:** `tabStyles` no longer draws the line. Put a `TabLine` in the active tab, with one `useGlide()` for the row.
+- `motion` has been added for highlights that move instead of jumping: `useGlide` slides what marks the selected item to its new place, `Trail` is a highlight that follows the pointer or the focus, and `popStyles` lets a small sign appear.
+- Added `Segmented` and `Tabs` which slide their mark from one option to the next.
+- `tabStyles` no longer draws the line. `TabLine` should be used in the active tab, with one `useGlide()` for the row.
 
 ## 0.5.0
 
-- New: `DialogFrame` and `DialogTitle`, for a dialog whose contents don't fit `Dialog`, such as a form or a full screen picture. `Dialog` is built on it and hasn't changed. The extension had its own copy.
+- `DialogFrame` and `DialogTitle` have been added to extend `Dialog`, allowing for interfaces such as a form or a full screen picture.
 
 ## 0.4.0
 
-- `IconButton` shows its label as a tooltip. Remove any `Tooltip` with the same words around it; one that is left still shows only once.
-- **Changed:** a disabled `IconButton` uses `aria-disabled` and keeps its place in the tab order. It ignores clicks and keys.
-- Disabled buttons, chips and menu items show the `not-allowed` pointer instead of ignoring it, and no longer change on hover. Leave the `href` out of a disabled link: it isn't blocked for you any more.
-- `Tooltip` works without a `TooltipProvider`, and stays away when a click moves the focus.
-- `Select`: options can have a `note`, and the tick keeps its own column.
-- `Segmented`: options can have a `tooltip`.
-- `Dialog` puts the focus on itself when it opens, not on its close button.
-- Patterns for resetting settings, picking colours, messages, error pages and where to draw lines.
+- `IconButton` now shows its label as a tooltip. Remove any `Tooltip` with the same words around it.
+- A disabled `IconButton` now uses `aria-disabled` and keeps its place in the tab order.
+- Disabled buttons, chips and menu items now show the `not-allowed` pointer instead of ignoring it, and no longer change on hover.
+- `Tooltip` now works without a `TooltipProvider`, and stays away when a click moves the focus.
+- `Select` options can now have a `note`, and the tick keeps its own column.
+- `Segmented` options can now have a `tooltip`.
+- `Dialog` now puts the focus on itself when it opens, not on its close button.
+- Added patterns for resetting settings, picking colours, messages, error pages and where to draw lines.
 
 ## 0.3.1
 
-Where the move handle appears on plain text and on cards.
+- Documented where the widget move handle appears (above plain text widgets and along the top edge of cards).
 
 ## 0.3.0
 
-- New: `PackCard`, with `PackTile` and `PackIcon`, for marketplace packs. The extension and the website each had their own copy.
-- New: `cardStyles`, for any card that opens something.
+- Added `PackCard`, `PackTile` and `PackIcon` to give marketplace items the same card and icon UI in the extension and website.
+- Added `cardStyles` to give clickable cards a shared layout and hover style.
 
 ## 0.2.13
 
-Double-clicking widgets to edit them.
+Documented that double-clicking a widget opens it for editing, except when the click is on a control or link.
 
 ## 0.2.12
 
-What search menus show before anything is typed.
+Documented what searchable menus should offer before the user types.
 
 ## 0.2.11
 
-Widgets whose contents change, and how the move handle appears.
+Documented how widgets should behave when their content updates.
 
 ## 0.2.10
 
-The handle for moving widgets.
+Documented how the move handle lets people reposition widgets, including a keyboard-accessible alternative to dragging.
 
 ## 0.2.9
 
-How lists move, and renaming cards.
+Documented how list items animate when they change position and how people can rename widget cards.
 
 ## 0.2.8
 
-New pattern for widgets.
+Added widget design guidance for cards, adding and moving widgets, and choosing between a widget and one-time actions.
 
 ## 0.2.7
 
-How to fade changes to the whole background.
+Documented how to fade between background appearances when a setting changes.
 
 ## 0.2.6
 
-Items in a searchable menu can be clicked again. They were styled as disabled.
+Fixed searchable menus incorrectly styling selectable options as disabled, which prevented those options from being selected again.
 
 ## 0.2.5
 
-Long menus use the product's own scrollbar instead of the browser's default one.
+Fixed long menus to use the product's scrollbar styling instead of the browser default.
 
 ## 0.2.4
 
-What to say when content can't be shown.
+Documented how to explain why content cannot be shown and what the user can do next.
 
 ## 0.2.3
 
-How sliders and right-click menus behave.
+Documented how setting sliders and right-click menus should look and behave.
 
 ## 0.2.2
 
-New pattern for feedback: what an action may change, and how long messages stay.
+Added guidance for confirming actions, showing temporary messages, and explaining errors without losing important information.
 
 ## 0.2.1
 
-New patterns for navigation, and for numbers and charts.
+Added design guidance for sidebar and tab navigation, and for presenting numbers and charts clearly.
 
 ## 0.2.0
 
-- `Menu` takes links and separators, and can stay open after a choice.
-- `chipStyles` styles a link as a chip.
-- `IconButton` uses the variant and size it is given. Ghost and primary ones used to get the secondary outline.
-- `Dialog` puts focus back where it was when it closes.
-- Focus shows clearly on primary and destructive buttons.
-- Fields use 16px text on touch screens, so iOS doesn't zoom in.
-- `Skeleton` shows on muted surfaces.
+- `Menu` now supports links and separators, and can stay open after a choice.
+- Added `chipStyles` to style a link as a chip.
+- Fixed `IconButton` to honor its variant and size, including ghost and primary styles.
+- `Dialog` now returns keyboard focus to the element that opened it when it closes.
+- Primary and destructive buttons now show a clear focus indicator.
+- Form fields now use at least 16px text on touch screens to prevent iOS from zooming in.
+- `Skeleton` now uses muted surfaces so loading placeholders are easier to distinguish.
 
 ## 0.1.1
 
-Small icon buttons have a 16px icon, like the regular size.
+Fixed small `IconButton`s to use a 16px icon, matching the regular size.
 
 ## 0.1.0
 
-First release: the theme, and Button, Chip, Dialog, Field, Input, Menu, Panel, Segmented, Select, Skeleton, Tabs and Tooltip.
+Initial release of the theme with `Button`, `Chip`, `Dialog`, `Field`, `Input`, `Menu`, `Panel`, `Segmented`, `Select`, `Skeleton`, `Tabs` and `Tooltip` components.
