@@ -8,7 +8,7 @@ description: Add the package to a React and Tailwind 4 project.
 Pin a release to avoid breaking changes.
 
 ```bash
-bun add github:mue/ui#v0.2.3 radix-ui lucide-react tw-animate-css
+bun add github:mue/ui#v0.9.3 radix-ui lucide-react tw-animate-css
 ```
 
 ## Import the theme

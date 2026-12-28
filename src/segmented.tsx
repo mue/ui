@@ -1,7 +1,7 @@
 'use client';
 
 import { cn } from 'cn';
-import { useId, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 
 import { glideStyles, useGlide } from './motion';
 import { Tooltip } from './tooltip';
@@ -21,6 +21,16 @@ type SegmentedProps<T extends string> = {
   className?: string;
 };
 
+function arrange(group: HTMLElement) {
+  const options = [...group.querySelectorAll('label')];
+
+  group.removeAttribute('data-wrapped');
+
+  const wraps = options.some(({ offsetTop }) => offsetTop !== options[0]?.offsetTop);
+
+  group.toggleAttribute('data-wrapped', wraps && options.length % 2 === 0);
+}
+
 export function Segmented<T extends string>({
   label,
   value,
@@ -31,12 +41,25 @@ export function Segmented<T extends string>({
   const group = useId();
   const glide = useGlide();
 
+  const frame = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = frame.current!;
+    const observer = new ResizeObserver(() => arrange(element));
+    const watched = [element, element.parentElement!, ...element.querySelectorAll('label')];
+
+    watched.forEach((each) => observer.observe(each));
+
+    return () => observer.disconnect();
+  }, [options.length]);
+
   return (
     <div
+      ref={frame}
       role="radiogroup"
       aria-label={label}
       className={cn(
-        'isolate inline-flex max-w-full flex-wrap rounded-(--radius-control) bg-muted p-[3px]',
+        'isolate inline-flex max-w-full flex-wrap rounded-(--radius-control) bg-muted p-[3px] data-wrapped:inline-grid data-wrapped:grid-cols-2',
         className,
       )}
     >

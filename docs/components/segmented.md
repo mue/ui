@@ -31,7 +31,7 @@ import { Segmented } from '@mue/ui/segmented';
 
 ## Long labels
 
-Options move to a second row when they don't fit, because words are often longer in other languages. Never shorten them or let the group scroll. Leave room for a second row, and try it in a narrow space with a longer language such as Turkish or German.
+Options move to a second row when they don't fit, because words are often longer in other languages. An even number of them then sits in two equal columns, so one is never left on its own. Never shorten them or let the group scroll. Leave room for a second row, and try it in a narrow space with a longer language such as Turkish or German.
 
 ## Accessibility
 

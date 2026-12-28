@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Some versions may contain breaking changes, so look carefully!
 
+## 0.9.3
+
+- `Segmented` with an even number of options now wraps into two equal columns, instead of leaving one on a row of its own.
+- The settings and widgets patterns cover rows that open a page, times and dates, lists people add to, buttons with a single action and hiding widgets.
+
 ## 0.9.2
 
 - `Segmented` now puts options on a second row when they don't fit, so longer words in other languages no longer run off the edge.

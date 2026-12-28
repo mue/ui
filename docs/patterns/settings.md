@@ -11,6 +11,8 @@ description: How a page of settings is put together.
 - When a row has several controls, put a small label above each one. Two menus that both say "Normal" explain nothing.
 - Draw a line only between the rows of a list, or where scrolling content passes under something fixed. Spacing separates everything else.
 - Prefer a longer page over another level to click through.
+- A row that opens another page can be clicked anywhere, its value and arrow included. It stays on one line, and a long value is cut short.
+- Pick times and dates with Mue's own pickers, never the browser's fields, which don't follow the theme.
 - Leave room below the last group, so people can tell they have reached the end. See [navigation](navigation.md).
 
 ## Sliders
@@ -36,6 +38,11 @@ description: How a page of settings is put together.
 - Put a checkbox at the top left, shown on hover, on focus and on touch screens. Put a menu with **Remove** at the top right.
 - Once something is ticked, choosing a card ticks it too. The bar above then says how many are selected, offers **Select all** and **Remove**, and stays in view while people scroll.
 - Show an upload's progress in that bar, and add each picture as it arrives. Never replace the page with a spinner.
+
+## Lists people add to
+
+- Show what they have as rows to rename and remove. Below them, a field to add any other, then the ready-made ones as suggestions to add with one click.
+- Don't show a fixed set of switches, which says these are the only choices.
 
 ## Choosing what to include
 

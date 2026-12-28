@@ -6,7 +6,8 @@ description: How things on the new tab page behave.
 ## Widget or navbar button
 
 - Something people read, or come back to, is a widget. It stays on the page and can be moved, resized and added more than once.
-- Something people press once, such as refresh, is a navbar button.
+- Something people press once, such as refresh, is a button: it is moved like a widget and shows only an icon.
+- The icon says what one press does: a picture for a new photo, quotation marks for a new quote. Arrows are for reloading the page, or both. Icons don't spin.
 
 ## Cards
 
@@ -15,6 +16,11 @@ Notes, todo lists and other widgets with controls sit on a glass card, so they s
 - Give the card a title, and let people rename it by clicking it or from its right-click menu. Two cards called "Notes" are hard to tell apart.
 - Show the card's own buttons on hover or focus, and always on touch screens. Put the same actions in its right-click menu.
 - Grow with the contents up to about half the screen, then scroll.
+
+## Showing and hiding
+
+- What fades in also fades out. Maximising fades the widgets away and leaves its own button where it was.
+- Don't fade when animations are off or the device asks for less motion.
 
 ## Adding and moving
 
