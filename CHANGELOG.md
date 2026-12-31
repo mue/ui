@@ -2,6 +2,10 @@
 
 This project follows [semantic versioning](https://semver.org). Some versions may contain breaking changes, so look carefully!
 
+## 0.9.4
+
+- The settings pattern now says how to let people choose by picture.
+
 ## 0.9.3
 
 - `Segmented` with an even number of options now wraps into two equal columns, instead of leaving one on a row of its own.

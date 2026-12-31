@@ -15,6 +15,12 @@ description: How a page of settings is put together.
 - Pick times and dates with Mue's own pickers, never the browser's fields, which don't follow the theme.
 - Leave room below the last group, so people can tell they have reached the end. See [navigation](navigation.md).
 
+## Choosing by picture
+
+- Where people judge a choice by eye, use picture cards with the name on the photo. Mark each chosen one with a 2px `brand` ring and a tick.
+- When all are chosen to start with, grey out the ones turned off. Don't let the last one be turned off.
+- When there are too many to show, put a search box above what's chosen. It opens with the ready-made choices as small picture chips.
+
 ## Sliders
 
 - Use one where the exact number matters less than seeing the effect, such as blur. Put the number beside it, so people can also type it.
